@@ -1,6 +1,6 @@
 # MapTiler Geocoding Control Changelog
 
-## Unreleased
+## 4.1.0
 
 ### ✨ Features and improvements
 
