@@ -24,6 +24,8 @@ const checks = {
   "leaflet@2.0-beta.1": { entrypoint: "src/leaflet.public.ts", paths: { leaflet: ["../node_modules/leaflet--v2.0-beta.1/dist/types/index.d.ts"] } },
   "leaflet@2.0-beta.2": { entrypoint: "src/leaflet.public.ts", paths: { leaflet: ["../node_modules/leaflet--v2.0-beta.2/dist/types/index.d.ts"] } },
   "leaflet@2.0-beta.3": { entrypoint: "src/leaflet.public.ts", paths: { leaflet: ["../node_modules/leaflet--v2.0-beta.3/dist/types/index.d.ts"] } },
+  "leaflet@2.0-beta.4": { entrypoint: "src/leaflet.public.ts", paths: { leaflet: ["../node_modules/leaflet--v2.0-beta.4/dist/types/index.d.ts"] } },
+  "leaflet@2.0-beta.5": { entrypoint: "src/leaflet.public.ts", paths: { leaflet: ["../node_modules/leaflet--v2.0-beta.5/dist/types/index.d.ts"] } },
   "leaflet@2.0-beta": { entrypoint: "src/leaflet.public.ts", paths: { leaflet: ["../node_modules/leaflet--v2.0-beta/dist/types/index.d.ts"] } },
   ol: { entrypoint: "src/openlayers.public.ts" },
   "ol@v9.1": { entrypoint: "src/openlayers.public.ts", paths: { ol: ["../node_modules/ol--v9.1/index.d.ts"], "ol/*": ["../node_modules/ol--v9.1/*"] } },
