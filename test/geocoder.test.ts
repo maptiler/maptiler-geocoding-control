@@ -448,6 +448,24 @@ describe("standalone control", () => {
     expect(element.shadowRoot!.querySelectorAll("maptiler-geocoder-feature-item").length).not.toBe(0);
   });
 
+  it("should show list of features when the same coordinates are submitted programmatically again", async () => {
+    const element = document.createElement("maptiler-geocoder");
+    document.body.append(element as Node);
+    await wait();
+
+    for (const attempt of [1, 2]) {
+      element.submitQuery("49.75598, 16.46911");
+      await wait();
+
+      expect(fetchMock, `attempt ${String(attempt)}`).toHaveBeenCalledOnce();
+      expect(element.shadowRoot!.activeElement?.localName, `attempt ${String(attempt)}`).toBe("input");
+      expect(element.shadowRoot!.querySelectorAll("maptiler-geocoder-feature-item").length, `attempt ${String(attempt)}`).not.toBe(0);
+
+      element.blur();
+      await wait();
+    }
+  });
+
   it("should dispatch featureshide event when list of features is removed from DOM", async () => {
     const listener = vi.fn();
     const element = document.createElement("maptiler-geocoder");

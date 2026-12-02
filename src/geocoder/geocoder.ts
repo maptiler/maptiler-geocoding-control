@@ -444,6 +444,10 @@ export class MaptilerGeocoderElement extends LitElement implements MaptilerGeoco
           if (this.listFeatures[this.selectedItemIndex]?.id !== this.#selected?.id) {
             this.selectedItemIndex = -1;
           }
+
+          if (isReverse) {
+            this.input?.focus();
+          }
         }
 
         return;
