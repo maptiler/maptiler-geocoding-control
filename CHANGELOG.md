@@ -1,5 +1,11 @@
 # MapTiler Geocoding Control Changelog
 
+## NEXT
+
+### 🐛 Bug Fixes
+
+- Fixes geocoder not getting focus when submitting the same coordinates again (such as with `submitQuery()`).
+
 ## 4.1.0
 
 ### ✨ Features and improvements
