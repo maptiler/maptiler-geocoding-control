@@ -1,6 +1,7 @@
 import { config, Evented, type MapTilerMarkerElementOptions, type MapTilerMarkerSVGOptions, Marker, Popup, type PopupOptions, type Map as SDKMap } from "@maptiler/sdk";
 import { name, version } from "../../package.json";
 import { mixinEvented } from "../utils/mixin-evented.js";
+import { isWorldview } from "../utils/worldview.js";
 import type { GeocodingControlBase } from "./base-control.js";
 import { MaplibreglGeocodingControlBase } from "./maplibregl-control-base.js";
 import type { MaptilerGeocodingControlEventNameMap } from "./maptilersdk-events.js";
@@ -66,12 +67,24 @@ export class MaptilerGeocodingControl
     this.#map = undefined;
   }
 
-  /** Adds the MapTiler session ID to geocoding requests, unless disabled by the `session` option (see also `session` of the SDK config) */
+  /**
+   * Adds to geocoding requests:
+   * - the MapTiler session ID, unless disabled by the `session` option (see also `session` of the SDK config)
+   * - the current worldview of the map, unless set by the `worldview` option (or by `adjustUrl`)
+   */
   protected override adjustRequestUrl(url: URL): void {
-    const { session, apiUrl } = this.getOptions();
+    const { session, apiUrl, worldview } = this.getOptions();
 
     if ((config.session ? session !== false : session === true) && this.#map && (!apiUrl || new URL(apiUrl).host === new URL(import.meta.env.VITE_API_URL).host)) {
       url.searchParams.append("mtsid", this.#map.getMaptilerSessionId());
+    }
+
+    if (worldview === undefined && !url.searchParams.has("worldview")) {
+      // `getWorldview` is not available in older supported SDK versions
+      const mapWorldview = (this.#map as { getWorldview?: () => string } | undefined)?.getWorldview?.();
+      if (isWorldview(mapWorldview)) {
+        url.searchParams.set("worldview", mapWorldview);
+      }
     }
   }
 }
