@@ -82,4 +82,4 @@ export type PlaceType =
   | "road"
   | "poi";
 
-export type Worldview = "ch" | "us" | "auto";
+export type { Worldview } from "./utils/worldview.js";

@@ -1,9 +1,9 @@
 import type { MapTilerMarkerElementOptions, MapTilerMarkerSVGOptions, Marker, Map as SDKMap } from "@maptiler/sdk";
 
-import type { Feature } from "../types.js";
+import type { Feature, Worldview } from "../types.js";
 import type { MaplibreglGeocodingControlOptions } from "./maplibregl-options.js";
 
-export type MaptilerGeocodingControlOptions = Omit<MaplibreglGeocodingControlOptions, "apiKey" | "marker" | "showResultMarkers"> & {
+export type MaptilerGeocodingControlOptions = Omit<MaplibreglGeocodingControlOptions, "apiKey" | "marker" | "showResultMarkers" | "worldview"> & {
   /**
    * Maptiler API key.
    *
@@ -48,6 +48,25 @@ export type MaptilerGeocodingControlOptions = Omit<MaplibreglGeocodingControlOpt
    * Default: `true`.
    */
   session?: boolean;
+
+  /**
+   * Some of the geographical boundaries and names are disputed. When worldview option is
+   * selected, the Geocoding API responses will be aligned with the borders and names recognized
+   * by the selected country. This affects filtering by country, the context returned with
+   * the given feature and also some of the labels (e.g., Gulf of Mexico vs. Gulf of America).
+   *
+   * Available options:
+   * - Lower-case ISO 3166-1 alpha-2 country code: Use the worldview of that country (supported countries:
+   *                                               ae at be ca ch cz de es fi fr gb ie it jp kr kw pl us)
+   * - `"auto"`: Automatically determine the worldview by the location of the client
+   * - `undefined`: Use the current worldview of the underlying map. If no worldview is set there, it is not one of
+   *                the supported countries above (e.g. `"in"`), or the used SDK version does not support worldviews,
+   *                do not use any particular worldview (disputed areas are returned without country information,
+   *                countries with disputed borders are returned without full geometry)
+   *
+   * Default: `undefined` (worldview used by map or no worldview).
+   */
+  worldview?: Worldview;
 };
 
 export { DEFAULT_GEOMETRY_STYLE, RESULT_LAYER_FILL, RESULT_LAYER_LINE, RESULT_SOURCE, ZOOM_DEFAULTS, type FullGeometryStyle } from "./maplibregl-options.js";

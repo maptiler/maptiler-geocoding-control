@@ -279,7 +279,8 @@ export abstract class MaplibreglGeocodingControlBase<
     type: E,
     detail?: Omit<MaplibreglGeocodingControlEventNameMap[E], "type" | "target" | "marker"> & { marker?: MarkerType },
   ): this {
-    return this.fire({ type, ...(detail ?? {}) } as unknown as EventNameMap[Extract<keyof EventNameMap, string>]);
+    // Explicit `type` is needed for MapLibre GL JS 6.0 through 6.2 where typed events were not finished
+    return this.fire({ type, ...(detail ?? {}) } as unknown as EventNameMap[Extract<keyof EventNameMap, string>] & { readonly type: string });
   }
 
   #goToPicked(picked: Feature) {

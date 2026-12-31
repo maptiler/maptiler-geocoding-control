@@ -294,8 +294,8 @@ export type MaptilerGeocoderOptions = {
    * the given feature and also some of the labels (e.g., Gulf of Mexico vs. Gulf of America).
    *
    * Available options:
-   * - `"ch"`: Use the worldview of Switzerland
-   * - `"us"`: Use the worldview of US
+   * - Lower-case ISO 3166-1 alpha-2 country code: Use the worldview of that country (supported countries:
+   *                                               ae at be ca ch cz de es fi fr gb ie it jp kr kw pl us)
    * - `"auto"`: Automatically determine the worldview by the location of the client
    * - `undefined`: Do not use any particular worldview (disputed areas are returned without country information,
    *                countries with disputed borders are returned without full geometry)

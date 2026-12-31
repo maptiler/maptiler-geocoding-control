@@ -2,6 +2,11 @@
 
 ## NEXT
 
+### ✨ Features and improvements
+
+- MapTiler SDK control uses the current worldview of the map if the `worldview` option is not set.
+- Updates worldviews supported by the Geocoding API
+
 ### 🐛 Bug Fixes
 
 - Fixes geocoder not getting focus when submitting the same coordinates again (such as with `submitQuery()`).
